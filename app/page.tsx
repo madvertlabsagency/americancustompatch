@@ -33,6 +33,18 @@ const CtaRow = ({ id, label = 'Get my free quote' }: { id: string; label?: strin
   </div>
 );
 
+// One line under each patch type in the hero survey.
+const QUIZ_NOTES: Record<string, string> = {
+  emb: 'Classic stitched texture',
+  pvc: 'Rubber, waterproof, 3D',
+  che: 'Soft varsity style',
+  wov: 'Fine detail, thin lines',
+  sub: 'Full color print',
+  key: 'Logo keychains',
+  stk: 'Brand stickers',
+  uns: 'We will recommend one',
+};
+
 const STATS = [
   ['2019', 'Making patches since'],
   ['10,000+', 'Happy customers'],
@@ -95,7 +107,7 @@ const FAQ: [string, string][] = [
 
 export default function Page() {
   const bySlug = Object.fromEntries(PATCH_TYPES.map((t) => [t.key, t]));
-  const quizTypes = PATCH_TYPES.map((t) => ({ label: t.label, img: t.img }));
+  const quizTypes = PATCH_TYPES.map((t) => ({ label: t.label, img: t.img, note: QUIZ_NOTES[t.key] }));
   return (
     <div className="acp" style={{ minHeight: '100%' }}>
       <div className="acp-ribbon">

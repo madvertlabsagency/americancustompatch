@@ -53,6 +53,10 @@ declare global {
   }
 }
 
+// American Custom Patch form: step names shown above the card, and a short tag on each patch tile.
+const STEP_NAMES = ['Patch', 'Quantity', 'Size', 'Backing', 'Artwork', 'Timeline', 'Contact'];
+const TILE_TAGS: Record<string, string> = { emb: 'Classic', pvc: 'Waterproof', che: 'Varsity', wov: 'Fine detail', sub: 'Full color', key: 'Merch', stk: 'Promo', uns: 'We help' };
+
 export default function QuoteForm() {
   const router = useRouter();
   const [f, setF] = useState<Form>(EMPTY);
@@ -451,15 +455,29 @@ export default function QuoteForm() {
             <li key={n} className={n < f.step ? 'done' : n === f.step ? 'current' : ''} />
           ))}
         </ol>
+        {/* American Custom Patch: named steps instead of dots */}
+        <ol className="qrail" aria-hidden="true">
+          {STEP_NAMES.map((name, i) => (
+            <li key={name} className={i + 1 < f.step ? 'done' : i + 1 === f.step ? 'current' : ''}>
+              <span className="qrail-n">{i + 1 < f.step ? '✓' : i + 1}</span>
+              <span className="qrail-l">{name}</span>
+            </li>
+          ))}
+        </ol>
 
         {f.step === 1 && (
           <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
             <legend className="hd h3 mb">What type of patch do you need?</legend>
-            <div className="ogrid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))' }}>
+            <div className="ogrid ptiles">
               {PATCH_TYPES.map((t) => (
-                <button key={t.key} type="button" className="opt tall" aria-pressed={f.type === t.label} onClick={() => pickType(t.label)}>
-                  {t.img ? <img src={t.img} alt="" width={72} height={72} /> : <span className="unsure hd" aria-hidden="true">?</span>}
-                  <span>{t.label}</span>
+                <button key={t.key} type="button" className="opt tall ptile" aria-pressed={f.type === t.label} onClick={() => pickType(t.label)}>
+                  {TILE_TAGS[t.key] && <span className="ptile-tag">{TILE_TAGS[t.key]}</span>}
+                  <span className="ptile-img">
+                    {t.img ? <img src={t.img} alt="" width={72} height={72} /> : <span className="unsure hd" aria-hidden="true">?</span>}
+                  </span>
+                  <span className="ptile-name">{t.label}</span>
+                  <span className="ptile-desc">{t.desc || 'Tell us your idea and we will recommend the best style.'}</span>
+                  <span className="ptile-go" aria-hidden="true">→</span>
                 </button>
               ))}
             </div>

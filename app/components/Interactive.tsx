@@ -147,7 +147,7 @@ export function ProcessReel() {
 
 // Step 1 of the quote form, right in the hero. A tap selects the patch type and jumps
 // to the form at step 2, so the visitor has already started before they scroll.
-export function HeroQuiz({ types, id, className = '' }: { types: { label: string; img: string }[]; id: string; className?: string }) {
+export function HeroQuiz({ types, id, className = '' }: { types: { label: string; img: string; note?: string }[]; id: string; className?: string }) {
   return (
     <div className={`hq ${className}`} role="group" aria-labelledby={id}>
       <div className="hq-head">
@@ -170,7 +170,10 @@ export function HeroQuiz({ types, id, className = '' }: { types: { label: string
             }}
           >
             {t.img ? <img src={t.img} alt="" width={56} height={56} /> : <span className="hq-q" aria-hidden="true">?</span>}
-            <span>{t.label}</span>
+            <span className="hq-txt">
+              <span>{t.label}</span>
+              {t.note && <small>{t.note}</small>}
+            </span>
           </a>
         ))}
       </div>
