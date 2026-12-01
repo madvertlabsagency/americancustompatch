@@ -266,3 +266,9 @@ alter table quote_requests add column if not exists crm_forwarded_at timestamptz
 alter table quote_requests add column if not exists crm_lead_id uuid;
 alter table quote_requests add column if not exists crm_forward_error text;
 create index if not exists quote_requests_crm_pending_idx on quote_requests (created_at) where crm_forwarded_at is null;
+
+-- Newer Supabase projects do not give the server key (service_role) access to new tables by default.
+grant usage on schema public to service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
