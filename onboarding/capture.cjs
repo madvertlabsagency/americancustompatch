@@ -175,7 +175,10 @@ async function crm(browser, code) {
 }
 
 (async () => {
-  if (!process.env.CRM_EMAIL || !process.env.CRM_PASSWORD) throw new Error('Set CRM_EMAIL and CRM_PASSWORD');
+  // Without a CRM login, only the funnel part runs (sample lead and funnel screenshots); run again with
+  // CRM_EMAIL, CRM_PASSWORD and SKIP_FUNNEL=1 for the CRM screenshots.
+  const crmLogin = !!(process.env.CRM_EMAIL && process.env.CRM_PASSWORD);
+  if (process.env.SKIP_FUNNEL && !crmLogin) throw new Error('Set CRM_EMAIL and CRM_PASSWORD');
   const browser = await chromium.launch();
   let f;
   if (process.env.SKIP_FUNNEL) {
@@ -186,6 +189,11 @@ async function crm(browser, code) {
     f = await funnel(browser);
     fs.writeFileSync(path.join(OUT, 'lead.json'), JSON.stringify(f, null, 2));
     console.log('lead', f.last && f.last.code);
+    if (!crmLogin) {
+      await browser.close();
+      console.log('Funnel captured. Run again with CRM_EMAIL, CRM_PASSWORD and SKIP_FUNNEL=1 for the CRM screenshots.');
+      return;
+    }
     await sleep(20000); // the lead reaches the CRM a few seconds after submit
   }
   await crm(browser, f.last && f.last.code);
