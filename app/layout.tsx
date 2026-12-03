@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: 'American Custom Patch, Get a Free Quote',
   description:
-    'Premium custom PVC, embroidered, chenille, woven and sublimated patches, plus key chains and stickers. Free design, free mockup in 24 hours, free setup and free shipping. Orders from 10 pieces.',
+    'Premium custom PVC, embroidered, chenille, woven, leather and sublimated patches. Free design, free mockup in 24 hours, free setup and free shipping. Orders from 10 pieces.',
   icons: { icon: withBase('/assets/logo-160.webp') },
   openGraph: { title: 'American Custom Patch, Get a Free Quote', images: [withBase('/assets/logo-og.png')] },
 };

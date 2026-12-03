@@ -82,6 +82,7 @@ async function funnel(browser) {
   await p.locator('#quote input[type=file]').setInputFiles(path.join(__dirname, 'assets', 'sample-artwork.png'));
   await p.waitForFunction(() => !document.querySelector('#quote .file .bar, #quote [data-state="uploading"]'), null, { timeout: 30000 }).catch(() => {});
   await sleep(3500);
+  await p.locator('#quote input[type=email]').first().fill(cfg.sample.email);
   await shot(p, 'form-step5-artwork');
   await p.locator('#quote button.next').click();
   await sleep(700);

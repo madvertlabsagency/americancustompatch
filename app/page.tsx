@@ -40,8 +40,7 @@ const QUIZ_NOTES: Record<string, string> = {
   che: 'Soft varsity style',
   wov: 'Fine detail, thin lines',
   sub: 'Full color print',
-  key: 'Logo keychains',
-  stk: 'Brand stickers',
+  lea: 'Premium luxury finish',
   uns: 'We will recommend one',
 };
 
@@ -99,7 +98,7 @@ const FAQ: [string, string][] = [
   ['Do you charge for design or setup?', 'No. Design help and setup are free. Send a logo, artwork or even a rough sketch and our designers make it production ready.'],
   ['Is shipping free?', 'Yes. Shipping is free on every order, across the USA and worldwide.'],
   ['How long does it take?', 'You get your mockup within 24 hours. After that, orders are delivered in about 10 to 12 days after the order is placed.'],
-  ['Which patch types do you make?', 'Embroidered, PVC, chenille, woven and sublimated patches, plus PVC key chains and custom stickers. Not sure which fits? Pick Not sure in the quote form and we will recommend one.'],
+  ['Which patch types do you make?', 'Embroidered, PVC, chenille, woven, leather and sublimated patches. Not sure which fits? Pick Not sure in the quote form and we will recommend one.'],
   ['Which backings can I choose?', 'Iron on for quick application, Velcro (hook and loop) for gear you swap, sew on for a permanent finish, and adhesive for temporary use.'],
   ['Which file types can I upload?', 'PNG, JPG, JPEG, PDF, AI, EPS and SVG. A clear photo of a sketch works too.'],
   ['How do I talk to you?', 'Send your request and we reply on WhatsApp with your quote code and details. You can also call or email us. Our support team is available 24/7.'],
@@ -150,7 +149,7 @@ export default function Page() {
                 <span>Mockup In 24 Hours</span>
               </h1>
               <HeroQuiz types={quizTypes} id="hq-m" className="hq-mobile" />
-              <p className="acp-lead">Send your logo, sketch or idea. Our designers turn it into an embroidered, PVC, chenille, woven or sublimated patch and send your free mockup within 24 hours. Free setup and free shipping, from just 10 pieces.</p>
+              <p className="acp-lead">Send your logo, sketch or idea. Our designers turn it into an embroidered, PVC, chenille, woven, leather or sublimated patch and send your free mockup within 24 hours. Free setup and free shipping, from just 10 pieces.</p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <a href="#quote" className="btn cta-main" data-cta="hero_quote">Get my free quote<Arrow /></a>
                 <UploadCta />
@@ -247,7 +246,7 @@ export default function Page() {
               <p>Not sure which style fits? Choose Not sure in the quote form and our team will recommend the best option.</p>
             </div>
             <div className="types-grid">
-              {['emb', 'pvc', 'che', 'wov', 'sub', 'key', 'stk'].map((k) => {
+              {['emb', 'pvc', 'che', 'wov', 'lea', 'sub'].map((k) => {
                 const t = bySlug[k];
                 return (
                   <div className="type-card" key={k}>

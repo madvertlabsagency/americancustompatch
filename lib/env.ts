@@ -59,7 +59,7 @@ export const env = {
   turnstileSecret: () => opt('TURNSTILE_SECRET_KEY'),
   resendKey: () => opt('RESEND_API_KEY'),
   fromEmail: () => opt('ALERT_FROM_EMAIL', 'American Custom Patch <quotes@americancustompatch.com>'),
-  alertEmails: () => opt('ADMIN_ALERT_EMAILS', 'faseeh198@gmail.com').split(',').map((s) => s.trim()).filter(Boolean),
+  alertEmails: () => opt('ADMIN_ALERT_EMAILS', 'info@americancustompatch.com').split(',').map((s) => s.trim()).filter(Boolean),
   whatsappProvider: () => choice('WHATSAPP_PROVIDER', 'meta') as 'ghl' | 'meta',
   whatsappBusinessNumber: () => opt('NEXT_PUBLIC_WHATSAPP_NUMBER', '18608351486').replace(/\D/g, ''),
   waPhoneNumberId: () => opt('WHATSAPP_PHONE_NUMBER_ID'),

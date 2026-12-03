@@ -55,7 +55,7 @@ declare global {
 
 // American Custom Patch form: step names shown above the card, and a short tag on each patch tile.
 const STEP_NAMES = ['Patch', 'Quantity', 'Size', 'Backing', 'Artwork', 'Timeline', 'Contact'];
-const TILE_TAGS: Record<string, string> = { emb: 'Classic', pvc: 'Waterproof', che: 'Varsity', wov: 'Fine detail', sub: 'Full color', key: 'Merch', stk: 'Promo', uns: 'We help' };
+const TILE_TAGS: Record<string, string> = { emb: 'Classic', pvc: 'Waterproof', che: 'Varsity', wov: 'Fine detail', lea: 'Luxury', sub: 'Full color', uns: 'We help' };
 
 export default function QuoteForm() {
   const router = useRouter();
@@ -286,7 +286,8 @@ export default function QuoteForm() {
       if (files.some((x) => x.state === 'uploading')) return ['Wait for your files to finish uploading.', 'files'];
       // A file that failed to upload never blocks the lead: the customer sends it on WhatsApp after.
       if (!files.length && !f.noArt) return ["Upload your artwork, or tick I don't have artwork yet.", 'files'];
-      if (f.email && !EMAIL_RE.test(f.email.trim())) return ['Check your email address, it looks incomplete.', 'email'];
+      if (!f.email.trim()) return ['Enter your email so we can send your free mockup.', 'email'];
+      if (!EMAIL_RE.test(f.email.trim())) return ['Check your email address, it looks incomplete.', 'email'];
     }
     if (step === 6) {
       if (!f.deadline) return ['Choose when you need your patches.', 'deadline'];
@@ -573,8 +574,8 @@ export default function QuoteForm() {
               I don&apos;t have artwork yet, I need design help
             </label>
             <label className="fld" style={{ marginTop: 14 }}>
-              Email, so we can send your free mockup
-              <input className="inp" style={{ maxWidth: 440 }} type="email" autoComplete="email" placeholder="you@company.com" value={f.email} onChange={(e) => set('email', e.target.value)} {...inv('email')} />
+              <span>Email, so we can send your free mockup <span style={{ color: 'var(--red)' }}>*</span></span>
+              <input className="inp" style={{ maxWidth: 440 }} type="email" required aria-required="true" autoComplete="email" placeholder="you@company.com" value={f.email} onChange={(e) => set('email', e.target.value)} {...inv('email')} />
             </label>
           </div>
         )}
@@ -605,7 +606,7 @@ export default function QuoteForm() {
               <label className="fld">First name<input className="inp" type="text" autoComplete="given-name" value={f.first} onChange={(e) => set('first', e.target.value)} {...inv('first')} /></label>
               <label className="fld">Last name<input className="inp" type="text" autoComplete="family-name" value={f.last} onChange={(e) => set('last', e.target.value)} {...inv('last')} /></label>
               <label className="fld">Business name (optional)<input className="inp" type="text" autoComplete="organization" value={f.biz} onChange={(e) => set('biz', e.target.value)} /></label>
-              <label className="fld">Email<input className="inp" type="email" autoComplete="email" value={f.email} onChange={(e) => set('email', e.target.value)} {...inv('email')} /></label>
+              <label className="fld"><span>Email <span style={{ color: 'var(--red)' }}>*</span></span><input className="inp" type="email" required aria-required="true" autoComplete="email" value={f.email} onChange={(e) => set('email', e.target.value)} {...inv('email')} /></label>
               <label className="fld">
                 WhatsApp number
                 <span style={{ display: 'flex', gap: 8 }}>
