@@ -126,8 +126,8 @@ export async function POST(req: Request) {
     await logSubmit(s.tracking, { rfqId: id, qualified: isQualified(grade), grade, score, patchType: s.patchType, quantity: s.quantity }).catch((e) =>
       console.error('funnel submit log failed', e),
     );
-    await sendCapi({
-      eventName: 'Lead',
+    // Lead and CompleteRegistration go out together with the browser's event_id, so Meta dedups each pair.
+    const capiBase = {
       eventId: s.eventId,
       sourceUrl: s.tracking.landing_page,
       email: row.email,
@@ -140,7 +140,8 @@ export async function POST(req: Request) {
       fbp: s.tracking.fbp,
       fbc: s.tracking.fbc,
       customData: { patch_type: s.patchType, quantity: s.quantity, lead_grade: grade },
-    });
+    };
+    await Promise.all([sendCapi({ ...capiBase, eventName: 'Lead' }), sendCapi({ ...capiBase, eventName: 'CompleteRegistration' })]);
     await processRequest(id).catch((e) => console.error('processing failed, cron will retry', e));
     // Then into the shared Madvert Labs Patches CRM (crm.madvertlabs.com). A miss is retried by the cron.
     const fresh = await loadRow(id).catch(() => null);

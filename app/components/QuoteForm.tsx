@@ -395,8 +395,9 @@ export default function QuoteForm() {
         setBusy(false);
         return;
       }
-      // Browser Lead uses the same event_id as the server CAPI Lead, so Meta counts it once.
+      // Browser Lead and CompleteRegistration use the same event_id as their server CAPI twins, so Meta counts each once.
       track('Lead', { content_name: f.type, content_category: f.qty }, eventId, false);
+      track('CompleteRegistration', { content_name: f.type, status: 'rfq_submitted' }, eventId, false);
       fe('rfq_step_complete', 7, { ms: Date.now() - stepAt.current, contact: f.contact });
       sessionStorage.setItem(
         'cpl-last',

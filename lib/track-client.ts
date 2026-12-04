@@ -10,7 +10,7 @@ declare global {
 }
 
 // Meta standard events; anything else goes out as a custom event.
-const STANDARD = new Set(['PageView', 'ViewContent', 'Lead', 'InitiateCheckout', 'AddPaymentInfo', 'Purchase', 'Contact', 'SubmitApplication']);
+const STANDARD = new Set(['PageView', 'ViewContent', 'Lead', 'CompleteRegistration', 'InitiateCheckout', 'AddPaymentInfo', 'Purchase', 'Contact', 'SubmitApplication']);
 const ATTR_KEY = 'cpl-attr';
 
 export function uuid(): string {
