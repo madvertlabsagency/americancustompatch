@@ -82,6 +82,20 @@ const WORK = [
   { src: 'madden-bulk', label: 'Ready to ship', alt: 'Stack of Madden shield patches ready to ship' },
 ].map((w) => ({ ...w, img: withBase(`/assets/work/${w.src}.webp`), small: withBase(`/assets/work/${w.src}-640.webp`) }));
 
+// Same products, photos and wording as americancustompatch.com. `pick` is the quote form option it opens.
+const PRODUCTS = [
+  { img: 'embroidered', label: 'Embroidered Patches', pick: 'Embroidered', desc: 'For a textured and raised finish, try our custom embroidered patches.' },
+  { img: 'iron-on', label: 'Iron-on Patches', pick: 'Embroidered', desc: 'Quick patch application on most fabrics with built-in activated adhesive, buy iron-on patches.' },
+  { img: 'military', label: 'Military Patches', pick: 'Embroidered', desc: 'Represent units, ranks, achievements, unity and bravery through our custom military patches.' },
+  { img: 'woven', label: 'Woven Patches', pick: 'Woven', desc: 'Highly detailed, lightweight and smooth surface defines our woven patches.' },
+  { img: 'chenille', label: 'Chenille Patches', pick: 'Chenille', desc: 'Need a soft, textured and vintage look for varsity jackets? Buy our Chenille patches.' },
+  { img: 'leather', label: 'Leather Patches', pick: 'Leather', desc: 'Talk about luxury, style and comfort and find the best leather patches across America.' },
+  { img: 'pvc', label: 'PVC Patches', pick: 'PVC', desc: 'Resistant to water, dust and perfect for outdoor activities, try flexible PVC patches.' },
+  { img: 'velcro', label: 'Velcro Patches', pick: 'Embroidered', desc: 'Place or remove patches anytime with a strong hook and loop mechanism. Try our Velcro patches.' },
+  { img: 'sublimated', label: 'Sublimated Patches', pick: 'Sublimation', desc: 'Multiple vibrant colors, eye-catching artworks, and sublimated patches work perfectly for complex details.' },
+  { img: 'lapel-pins', label: 'Lapel Pins', pick: 'Not sure', desc: 'Custom lapel pin designs for teams, clubs and brands.' },
+];
+
 const STEPS = [
   { title: 'Share your idea', text: 'Upload your logo, artwork or a photo of a sketch. Pick the patch type, size and backing.' },
   { title: 'Approve your free mockup', text: 'Get a digital proof within 24 hours, with unlimited free revisions until it is right.' },
@@ -111,7 +125,6 @@ const FAQ: [string, string][] = [
 ];
 
 export default function Page() {
-  const bySlug = Object.fromEntries(PATCH_TYPES.map((t) => [t.key, t]));
   const quizTypes = PATCH_TYPES.map((t) => ({ label: t.label, img: t.img, note: QUIZ_NOTES[t.key] }));
   return (
     <div className="acp" style={{ minHeight: '100%' }}>
@@ -260,20 +273,17 @@ export default function Page() {
               <h2 className="hd acp-h2">Pick Your Product</h2>
               <p>Not sure which style fits? Choose Not sure in the quote form and our team will recommend the best option.</p>
             </div>
-            <div className="types-grid">
-              {['emb', 'pvc', 'che', 'wov', 'lea', 'sub'].map((k) => {
-                const t = bySlug[k];
-                return (
-                  <div className="type-card" key={k}>
-                    <img src={t.img} alt={t.label} width={112} height={112} loading="lazy" style={{ flexShrink: 0 }} />
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                      <strong className="hd">{t.label}</strong>
-                      <span style={{ fontSize: 15, color: 'var(--muted)' }}>{t.desc}</span>
-                      <PickTypeLink type={t.label} />
-                    </div>
+            <div className="acp-pgrid">
+              {PRODUCTS.map((p) => (
+                <article className="acp-pcard" key={p.img}>
+                  <div className="acp-pimg">
+                    <img src={withBase(`/assets/products/${p.img}.webp`)} alt={p.label} width={480} height={480} loading="lazy" decoding="async" />
                   </div>
-                );
-              })}
+                  <strong className="hd">{p.label}</strong>
+                  <span>{p.desc}</span>
+                  <PickTypeLink type={p.pick} text="Get a quote" />
+                </article>
+              ))}
             </div>
           </div>
         </section>
