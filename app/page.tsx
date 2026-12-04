@@ -69,12 +69,18 @@ const PAINS: [string, string][] = [
   ['Slow, silent suppliers', 'Real people on WhatsApp and email, 24/7.'],
 ];
 
+// Patches made for customers. Each photo has a 640px version for phones.
 const WORK = [
-  { img: withBase('/assets/work/heathens.webp'), w: 900, h: 1200, label: 'Motorcycle club back patches', alt: 'Leather motorcycle club vest with a large embroidered back patch, top and bottom rockers' },
-  { img: withBase('/assets/work/underdogs.webp'), w: 670, h: 1200, label: 'Gold thread embroidered patches', alt: 'Hand holding a round black and gold embroidered patch, more patches behind it' },
-  { img: withBase('/assets/work/crossfit.webp'), w: 900, h: 1158, label: 'Gym and team patches', alt: 'Two rectangular embroidered gym patches with a red merrowed border' },
-  { img: withBase('/assets/work/tattoo.webp'), w: 675, h: 1200, label: 'Studio and brand merch', alt: 'Round black and white embroidered tattoo studio patches in their bags' },
-];
+  { src: 'heathens-vest', label: 'Motorcycle club back patches', alt: 'Leather motorcycle vest with an embroidered Heathens back patch, top and bottom rockers' },
+  { src: 'tattoo-studio', label: 'Studio merch', alt: 'Round black and white embroidered tattoo studio patches' },
+  { src: 'mwr-magfed', label: 'Die cut patches', alt: 'Stack of die cut full color MWR Mag-Fed character patches' },
+  { src: 'madden', label: 'Team crests', alt: 'Black and white embroidered Madden shield patch' },
+  { src: 'free-agents', label: 'Club patches', alt: 'Two die cut black and white Free Agents Crew embroidered patches on a leather jacket' },
+  { src: 'paw', label: 'Custom shapes', alt: 'Blue and green custom shaped paw logo patches' },
+  { src: 'vccf', label: 'Gym and velcro', alt: 'Rectangular Visalia City CrossFit patches with a red merrowed border on a jacket' },
+  { src: 'free-agents-bulk', label: 'Bulk orders', alt: 'Dozens of Free Agents Crew patches laid out on a leather jacket' },
+  { src: 'madden-bulk', label: 'Ready to ship', alt: 'Stack of Madden shield patches ready to ship' },
+].map((w) => ({ ...w, img: withBase(`/assets/work/${w.src}.webp`), small: withBase(`/assets/work/${w.src}-640.webp`) }));
 
 const STEPS = [
   { title: 'Share your idea', text: 'Upload your logo, artwork or a photo of a sketch. Pick the patch type, size and backing.' },
@@ -202,12 +208,21 @@ export default function Page() {
             <div className="acp-head">
               <span className="acp-eyebrow">Real orders, real customers</span>
               <h2 className="hd acp-h2">Patches We Have Made</h2>
-              <p>From club back patches to gold thread embroidery, every patch is stitched sharp and built to last.</p>
+              <p>From club back patches to team crests and bulk runs, every patch is stitched sharp and built to last.</p>
             </div>
             <div className="acp-work-grid">
-              {WORK.map((w) => (
-                <figure key={w.label}>
-                  <img src={w.img} alt={w.alt} width={w.w} height={w.h} loading="lazy" decoding="async" />
+              {WORK.map((w, i) => (
+                <figure key={w.src}>
+                  <img
+                    src={w.img}
+                    srcSet={`${w.small} 640w, ${w.img} 1200w`}
+                    sizes={i === 0 ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 50vw, 25vw'}
+                    alt={w.alt}
+                    width={1200}
+                    height={i < 3 ? 900 : 800}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <figcaption>{w.label}</figcaption>
                 </figure>
               ))}
