@@ -82,6 +82,11 @@ const WORK = [
   { src: 'madden-bulk', label: 'Ready to ship', alt: 'Stack of Madden shield patches ready to ship' },
 ].map((w) => ({ ...w, img: withBase(`/assets/work/${w.src}.webp`), small: withBase(`/assets/work/${w.src}-640.webp`) }));
 
+// Real patch photos for the product cards. Types without a photo keep their icon.
+const CARD_PHOTOS: Record<string, string> = {
+  emb: withBase('/assets/work/embroidered-card.webp'),
+};
+
 const STEPS = [
   { title: 'Share your idea', text: 'Upload your logo, artwork or a photo of a sketch. Pick the patch type, size and backing.' },
   { title: 'Approve your free mockup', text: 'Get a digital proof within 24 hours, with unlimited free revisions until it is right.' },
@@ -263,9 +268,18 @@ export default function Page() {
             <div className="types-grid">
               {['emb', 'pvc', 'che', 'wov', 'lea', 'sub'].map((k) => {
                 const t = bySlug[k];
+                const photo = CARD_PHOTOS[k];
                 return (
                   <div className="type-card" key={k}>
-                    <img src={t.img} alt={t.label} width={112} height={112} loading="lazy" style={{ flexShrink: 0 }} />
+                    <img
+                      src={photo || t.img}
+                      alt={photo ? `${t.label} patch made by American Custom Patch` : t.label}
+                      width={112}
+                      height={112}
+                      loading="lazy"
+                      className={photo ? 'type-photo' : undefined}
+                      style={{ flexShrink: 0 }}
+                    />
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       <strong className="hd">{t.label}</strong>
                       <span style={{ fontSize: 15, color: 'var(--muted)' }}>{t.desc}</span>

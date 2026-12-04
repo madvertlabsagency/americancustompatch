@@ -609,6 +609,7 @@ body { background: var(--paper); }
 /* products */
 .type-card { border-top: 4px solid var(--red); }
 .type-card .hd { font-size: 28px; color: var(--ink); }
+.type-card img.type-photo { object-fit: cover; border-radius: 18px; border: 2px solid rgba(200,16,46,.35); box-shadow: 0 6px 16px rgba(11,31,75,.18); }
 
 /* steps: stitched timeline */
 .acp-steps-sec { background: linear-gradient(180deg, var(--paper), #EFE8D8); }
