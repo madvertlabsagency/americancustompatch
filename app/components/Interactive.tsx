@@ -5,7 +5,7 @@ import { fe } from '@/lib/funnel-client';
 import { BUSINESS } from '@/lib/options';
 import { withBase } from '@/lib/base';
 
-export function PickTypeLink({ type, text = 'Get a quote for this style' }: { type: string; text?: string }) {
+export function PickTypeLink({ type }: { type: string }) {
   return (
     <a
       href={`?type=${encodeURIComponent(type)}#quote`}
@@ -16,7 +16,7 @@ export function PickTypeLink({ type, text = 'Get a quote for this style' }: { ty
         window.dispatchEvent(new CustomEvent('cpl:pick', { detail: type }));
       }}
     >
-      {text}
+      Get a quote for this style
     </a>
   );
 }
